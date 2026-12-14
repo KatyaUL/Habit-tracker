@@ -1,17 +1,31 @@
-# Виртуальное окружение
-venv/
-env/
-
 # Python
 __pycache__/
 *.py[cod]
-*$py.class
+*.pyo
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# C/C++
+*.o
+*.obj
+*.exe
+*.out
+*.a
+*.so
+*.dll
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo# Виртуальное окружение
+venv/
+env/
 
 # Файлы ОС
 .DS_Store
 Thumbs.db
 
-#Файлы баз данных
-*.db
-*.sqlite
-*.sqlite3
