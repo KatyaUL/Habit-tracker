@@ -1,17 +1,29 @@
 import db
-from datetime import datetime
 
 def increase_streak(habit_id):
-    """Увеличивает серию дней на 1."""
-    habits = db.get_all_items()
-    for h in habits:
+    """Увеличивает серию, если привычка активна."""
+    for h in db.get_all_items():
         if h[0] == habit_id:
-            conn = db.get_connection()
-            cursor = conn.cursor()
-            cursor.execute('UPDATE habits SET streak = streak + 1, last_updated = ? WHERE id = ?',
-                           (datetime.now().strftime("%Y-%m-%d"), habit_id))
-            conn.commit()
-            conn.close()
+            if h[4] == 'на паузе':
+                return "Пауза"
+            db.update_streak(habit_id, h[3] + 1)
+            return "ОК"
+    return "Не найдено"
+
+def reset_streak(habit_id):
+    """Сбрасывает серию в 0."""
+    for h in db.get_all_items():
+        if h[0] == habit_id:
+            db.update_streak(habit_id, 0)
             return True
     return False
+
+def toggle_status(habit_id):
+    """Переключает статус между 'активна' и 'на паузе'."""
+    for h in db.get_all_items():
+        if h[0] == habit_id:
+            new_status = 'на паузе' if h[4] == 'активна' else 'активна'
+            db.update_status(habit_id, new_status)
+            return new_status
+    return None
 

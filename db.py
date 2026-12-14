@@ -1,7 +1,6 @@
 import sqlite3
-from datetime import datetime
 
-DB_NAME = "project.db"
+DB_NAME = "habits.db"
 
 def get_connection():
     return sqlite3.connect(DB_NAME)
@@ -9,48 +8,55 @@ def get_connection():
 def init_db():
     """Создает таблицу привычек, если её нет."""
     conn = get_connection()
-    cursor = conn.cursor()
-    cursor.execute('''
+    conn.execute('''
         CREATE TABLE IF NOT EXISTS habits (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             name TEXT NOT NULL,
             goal TEXT,
             streak INTEGER DEFAULT 0,
-            status TEXT DEFAULT 'активна',
-            last_updated TEXT
+            status TEXT DEFAULT 'активна'
         )
     ''')
     conn.commit()
     conn.close()
 
 def add_item(name, goal):
-    """Добавляет новую привычку."""
+    """Добавляет новую привычку со статусом 'активна'."""
     conn = get_connection()
-    cursor = conn.cursor()
-    cursor.execute('INSERT INTO habits (name, goal, streak, status, last_updated) VALUES (?, ?, 0, ?, ?)',
-                   (name, goal, 'активна', datetime.now().strftime("%Y-%m-%d")))
+    conn.execute('INSERT INTO habits (name, goal, status) VALUES (?, ?, ?)', (name, goal, 'активна'))
     conn.commit()
     conn.close()
 
 def get_all_items():
     """Возвращает все привычки."""
     conn = get_connection()
-    cursor = conn.cursor()
-    cursor.execute('SELECT * FROM habits')
-    items = cursor.fetchall()
+    items = conn.execute('SELECT * FROM habits').fetchall()
     conn.close()
     return items
 
 def delete_item(item_id):
     """Удаляет привычку по ID."""
     conn = get_connection()
-    cursor = conn.cursor()
-    cursor.execute('DELETE FROM habits WHERE id = ?', (item_id,))
+    conn.execute('DELETE FROM habits WHERE id = ?', (item_id,))
+    conn.commit()
+    conn.close()
+
+def update_streak(item_id, new_streak):
+    """Обновляет серию дней."""
+    conn = get_connection()
+    conn.execute('UPDATE habits SET streak = ? WHERE id = ?', (new_streak, item_id))
+    conn.commit()
+    conn.close()
+
+def update_status(item_id, new_status):
+    """Меняет статус ('активна' / 'на паузе')."""
+    conn = get_connection()
+    conn.execute('UPDATE habits SET status = ? WHERE id = ?', (new_status, item_id))
     conn.commit()
     conn.close()
 
 def get_statistics():
-    """Возвращает статистику: макс. серия и кол-во активных."""
+    """Возвращает макс. серию и количество активных привычек."""
     conn = get_connection()
     cursor = conn.cursor()
     cursor.execute('SELECT MAX(streak) FROM habits')
