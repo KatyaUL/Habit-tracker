@@ -11,6 +11,7 @@ def main():
         print("4. Изменить статус (Пауза/Активация)")
         print("5. Удалить привычку")
         print("6. Статистика")
+        print("7. Поиск привычки")
         print("0. Выход")
 
         choice = input("Выберите действие: ")
@@ -64,6 +65,13 @@ def main():
             max_streak, active_count = db.get_statistics()
             print(f"\nМаксимальная серия: {max_streak} дней")
             print(f"Активных привычек: {active_count}")
+        elif choice == '7':
+            keyword = input("Введите слово для поиска: ")
+            results = logic.search_habits(keyword)
+            if not results:
+                print("Ничего не найдено")
+            for item in results:
+                print(f"ID: {item[0]} | {item[1]} | Цель: {item[2]} | Серия: {item[3]} | Статус: {item[4]}")
         else:
             print("Неверный выбор.")
 

@@ -27,3 +27,10 @@ def toggle_status(habit_id):
             return new_status
     return None
 
+def search_habits(keyword):
+    """Поиск привычки по ключевому слову """
+    results = []
+    for h in db.get_all_items():
+        if keyword.lower() in h[1].lower():
+            results.append(h)
+    return results
