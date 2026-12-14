@@ -42,6 +42,7 @@ pip install -r requirements.txt
 - test_db.py     # тесты для БД
 - run.sh         # скрипт запуска программы
 - test.sh        # скрипт запуска тестов
+- install.sh     # скрип устанвоки
 - requirements.txt
 
 ## Блок-схема работы 
