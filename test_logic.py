@@ -30,3 +30,11 @@ def test_toggle_status():
     habit_id = items[-1][0]
     new_status = logic.toggle_status(habit_id)
     assert new_status == 'на паузе'
+
+def test_search_habits():
+    """Проверка поиска привычки по ключевому слову. """
+    db.init_db()
+    db.add_item("Бег по утрам", "30 дней")
+    results = logic.search_habits("бег")
+    assert len(results) > 0
+    assert any("Бег" in item[1] for item in results)
